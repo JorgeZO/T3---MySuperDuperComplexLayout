@@ -1,0 +1,113 @@
+@Composable
+fun MySuperDuperComplexLayout() {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+    ) {
+        // Encabezado
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color.Cyan)
+                .padding(16.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "Encabezado",
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        // Caja 1 y Caja 2
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(250.dp)
+        ) {
+            // Caja 1
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .background(Color.Yellow),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(text = "Caja 1", fontSize = 18.sp)
+                Spacer(modifier = Modifier.height(8.dp))
+                Button(onClick = {}) {
+                    Text(text = "Acción")
+                }
+            }
+
+            // Caja 2
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .background(Color.Green),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(text = "Caja 2", fontSize = 18.sp)
+                Spacer(modifier = Modifier.height(8.dp))
+                Button(onClick = {}) {
+                    Text(text = "Acción")
+                }
+            }
+        }
+
+        // Lista de Elementos
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color.LightGray)
+                .padding(16.dp)
+        ) {
+            Text(
+                text = "Lista de Elementos",
+                fontSize = 20.sp,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(modifier = Modifier.height(8.dp))
+
+            val elementos = listOf("Hamburguesa", "Pizza", "Tacos", "Sushi")
+
+            elementos.forEach { elemento ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 6.dp)
+                        .background(Color.Gray, shape = RoundedCornerShape(20.dp))
+                        .padding(12.dp)
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.List,
+                            contentDescription = null
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(text = elemento, fontSize = 16.sp)
+                    }
+                }
+            }
+        }
+
+        // Pie de página
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(Color.Magenta)
+                .padding(20.dp),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = "Pie de página",
+                fontSize = 22.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
